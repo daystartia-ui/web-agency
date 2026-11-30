@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Dopereiro · Podología en Logroño</title>
+<meta name="description" content="Clínica Dopereiro, podología en Logroño. Cita previa: 689 78 68 37.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#0f2f33; --deep2:#16434a; --teal:#2a8c86; --mint:#9fe0cf; --cream:#f7f2ea; --sand:#ead9bf;
+  --ink:#13262a; --soft:#5b6c70; --coral:#ff8a6b; --line:rgba(19,38,42,.12);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.08;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.demo{position:relative;z-index:60;background:#0a1f22;color:#cfe3df;font-size:12.5px;text-align:center;padding:7px 16px}
+.demo b{color:#fff}
+
+/* Barra de progreso */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--mint),var(--coral));z-index:80}
+
+/* Cortina inicial */
+.curtain{position:fixed;inset:0;background:var(--deep);z-index:90;display:grid;place-items:center;transition:transform 1s var(--ease) .15s}
+.curtain.up{transform:translateY(-100%)}
+.curtain span{font-family:'Fraunces',serif;color:var(--cream);font-size:clamp(26px,5vw,44px);overflow:hidden;display:block}
+.curtain span i{display:block;font-style:normal;transform:translateY(110%);animation:rise .8s var(--ease) forwards}
+@keyframes rise{to{transform:none}}
+
+/* Navegación */
+header.nav{position:sticky;top:0;z-index:50;transition:background .4s,box-shadow .4s}
+header.nav.solid{background:rgba(247,242,234,.88);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Fraunces',serif;font-size:21px;font-weight:700;color:var(--ink)}
+.logo .dot{width:34px;height:34px;border-radius:50%;background:var(--deep);display:grid;place-items:center}
+.hero-dark header.nav:not(.solid) .logo{color:var(--cream)}
+.hero-dark header.nav:not(.solid) nav.menu a{color:var(--mint)}
+header.nav.solid nav.menu a{color:#1b6b66}
+nav.menu a{font-weight:700}
+nav.menu a::after{background:var(--coral)!important}
+.hero-dark header.nav:not(.solid) .btn{background:var(--cream);color:var(--deep)}
+nav.menu{display:flex;gap:28px;font-weight:600;font-size:15px}
+nav.menu a{text-decoration:none;position:relative;color:var(--ink)}
+nav.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+nav.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+@media (max-width:920px){nav.menu{display:none}}
+
+.btn{--x:0px;--y:0px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:15.5px;padding:14px 24px;border-radius:999px;background:var(--deep);color:var(--cream);position:relative;overflow:hidden;isolation:isolate;transform:translate(var(--x),var(--y));transition:transform .35s var(--ease),color .35s;white-space:nowrap}
+.btn::before{content:"";position:absolute;inset:0;background:var(--coral);border-radius:inherit;transform:translateY(101%);transition:transform .45s var(--ease);z-index:-1}
+.btn:hover::before{transform:none}
+.btn:hover{color:var(--deep)}
+.btn.light{background:var(--cream);color:var(--deep)}
+.btn.line{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(247,242,234,.5)}
+.btn .arr{transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+@media (max-width:520px){header.nav .btn{padding:11px 16px;font-size:14px}}
+
+/* Hero */
+.hero{position:relative;background:var(--deep);color:var(--cream);margin-top:-74px;padding-top:74px;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
+.b1{width:520px;height:520px;background:#2a8c86;top:-120px;right:-80px;animation:drift 16s ease-in-out infinite}
+.b2{width:420px;height:420px;background:#1f5f66;bottom:-140px;left:-120px;animation:drift 20s ease-in-out infinite reverse}
+.b3{width:260px;height:260px;background:#ff8a6b;top:45%;right:28%;opacity:.25;animation:drift 13s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,25px) scale(.95)}}
+.grain{position:absolute;inset:0;opacity:.07;background-image:radial-gradient(rgba(255,255,255,.8) 1px,transparent 1px);background-size:4px 4px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;width:100%;padding-top:40px;padding-bottom:80px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;padding:7px 14px;border-radius:999px;background:rgba(159,224,207,.12);color:var(--mint);border:1px solid rgba(159,224,207,.25)}
+.pill .live{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(159,224,207,.7);animation:pulse 2s infinite}
+.pill.closed{color:var(--sand);background:rgba(234,217,191,.1);border-color:rgba(234,217,191,.25)}
+.pill.closed .live{background:var(--sand);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(159,224,207,0)}100%{box-shadow:0 0 0 0 rgba(159,224,207,0)}}
+.hero h1{font-size:clamp(42px,6.6vw,88px);margin:22px 0 22px}
+.line-mask{display:block;overflow:hidden;padding-bottom:.06em}
+.line-mask > span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.ready .line-mask > span{transform:none}
+.ready .line-mask:nth-child(2) > span{transition-delay:.1s}
+.ready .line-mask:nth-child(3) > span{transition-delay:.2s}
+.hero h1 em{font-style:italic;color:var(--mint)}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:rgba(247,242,234,.78);max-width:520px;margin:0 0 34px}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.ready .fade-up{opacity:1;transform:none}
+.ready .d1{transition-delay:.35s}.ready .d2{transition-delay:.5s}.ready .d3{transition-delay:.65s}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+.foot-art{position:relative;justify-self:center;width:min(360px,80vw);aspect-ratio:3/4}
+.foot-art svg{width:100%;height:100%;overflow:visible}
+.draw{fill:none;stroke:var(--mint);stroke-width:2;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.4s var(--ease) .5s}
+.ready .draw{stroke-dashoffset:0}
+.toe{fill:var(--mint);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .7s var(--ease)}
+.ready .toe{transform:scale(1)}
+.ready .toe:nth-of-type(1){transition-delay:1.6s}.ready .toe:nth-of-type(2){transition-delay:1.7s}.ready .toe:nth-of-type(3){transition-delay:1.8s}.ready .toe:nth-of-type(4){transition-delay:1.9s}.ready .toe:nth-of-type(5){transition-delay:2s}
+.ring{fill:none;stroke:rgba(159,224,207,.25);stroke-dasharray:3 9;transform-origin:center;transform-box:fill-box;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float-card{position:absolute;background:rgba(247,242,234,.96);color:var(--ink);border-radius:16px;padding:12px 16px;font-size:14px;font-weight:600;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);animation:bob 5s ease-in-out infinite}
+.float-card small{display:block;font-weight:500;color:var(--soft);font-size:12px}
+.fc1{left:0;bottom:4%}
+.fc2{right:-4%;top:0;animation-delay:-2.5s}
+.stars{color:#e6a23c;letter-spacing:1px}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border-radius:14px;border:1.5px solid rgba(247,242,234,.4)}
+.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--cream);animation:wheel 1.8s var(--ease) infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:30px}.foot-art{width:min(260px,64vw);order:-1}.fc1{left:-18%}.fc2{right:-14%}.scroll-hint{display:none}}
+
+/* Marquesina */
+.marquee{background:var(--mint);color:var(--deep);overflow:hidden;padding:18px 0;border-block:1px solid rgba(15,47,51,.1)}
+.track{display:flex;gap:48px;width:max-content;animation:slide 32s linear infinite;font-family:'Fraunces',serif;font-size:clamp(20px,2.4vw,28px);font-style:italic}
+.track span{display:flex;align-items:center;gap:48px;white-space:nowrap}
+.track span::after{content:"✦";font-style:normal;font-size:.7em;color:var(--teal)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Reveal genérico */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv-mask{overflow:hidden;display:block}
+.rv-mask > span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.rv-mask.in > span{transform:none}
+
+section.block{padding:120px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.big{font-size:clamp(34px,4.8vw,60px);margin:14px 0 18px}
+.big em{font-style:italic;color:var(--teal)}
+.sub{color:var(--soft);max-width:560px;margin:0}
+@media (max-width:600px){section.block{padding:80px 0}}
+
+/* Servicios */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px;perspective:1200px}
+.svc{position:relative;background:#fff;border-radius:22px;padding:30px 28px 32px;border:1px solid var(--line);transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s var(--ease);overflow:hidden}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(42,140,134,.12),transparent 45%);opacity:0;transition:opacity .4s}
+.svc:hover::before{opacity:1}
+.svc:hover{box-shadow:0 30px 60px -30px rgba(15,47,51,.35)}
+.svc .n{font-family:'Fraunces',serif;font-size:14px;color:var(--teal);font-weight:700}
+.svc h3{font-size:25px;margin:40px 0 10px}
+.svc p{margin:0;color:var(--soft);font-size:16px}
+.svc .ico{position:absolute;right:24px;top:24px;width:52px;height:52px;border-radius:50%;background:var(--cream);display:grid;place-items:center;transition:transform .6s var(--ease),background .4s}
+.svc:hover .ico{transform:rotate(-12deg) scale(1.1);background:var(--mint)}
+.nota{font-size:14px;color:var(--soft);margin-top:24px;font-style:italic}
+@media (max-width:920px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.svc-grid{grid-template-columns:1fr}}
+
+/* Bloque oscuro sobre la clínica */
+.dark{background:var(--deep);color:var(--cream);border-radius:40px 40px 0 0;position:relative}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.photo-frame{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:linear-gradient(150deg,#1f5f66,#0f2f33);display:grid;place-items:center;text-align:center;color:var(--mint)}
+.photo-frame .shine{position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(159,224,207,.25),transparent 30%);animation:spin 9s linear infinite}
+.photo-frame .inner{position:absolute;inset:2px;border-radius:26px;background:linear-gradient(150deg,#1a535a,#0f2f33);display:grid;place-items:center;padding:24px}
+.photo-slot{position:absolute;inset:18px;border:2px dashed rgba(159,224,207,.45);border-radius:20px;display:grid;place-items:center;text-align:center;padding:24px}
+.photo-slot .cam{width:96px;height:96px;border-radius:50%;background:rgba(159,224,207,.12);display:grid;place-items:center;margin:0 auto 18px;animation:bob 4s ease-in-out infinite}
+.photo-slot strong{display:block;font-family:'Fraunces',serif;font-size:clamp(22px,2.4vw,28px);color:var(--cream);font-weight:600}
+.photo-slot small{display:block;color:rgba(247,242,234,.65);margin-top:10px;font-size:14.5px;line-height:1.5}
+.photo-tag{position:absolute;left:30px;top:30px;background:var(--coral);color:var(--deep);font-size:12px;font-weight:800;letter-spacing:.14em;padding:6px 12px;border-radius:999px}
+.clip{clip-path:inset(100% 0 0 0 round 28px);transition:clip-path 1.4s var(--ease)}
+.clip.in{clip-path:inset(0 0 0 0 round 28px)}
+.dark .eyebrow{color:var(--mint)}
+.dark .big em{color:var(--mint)}
+.dark p{color:rgba(247,242,234,.75)}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.feat{border:1px solid rgba(247,242,234,.14);border-radius:16px;padding:16px 18px;font-weight:600;font-size:15.5px;transition:background .4s,border-color .4s}
+.feat:hover{background:rgba(159,224,207,.08);border-color:rgba(159,224,207,.4)}
+.feat small{display:block;font-weight:400;color:rgba(247,242,234,.6);font-size:13.5px;margin-top:2px}
+.sellos{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.sellos span{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px dashed rgba(247,242,234,.3);color:rgba(247,242,234,.7)}
+@media (max-width:920px){.about{grid-template-columns:1fr;gap:44px}.photo-frame{aspect-ratio:16/11}}
+@media (max-width:520px){.feats{grid-template-columns:1fr}.dark{border-radius:28px 28px 0 0}}
+
+/* Timeline */
+.steps-wrap{background:var(--deep)}
+.timeline{position:relative;margin-top:60px;display:grid;gap:30px;padding-left:64px}
+.timeline .rail{position:absolute;left:21px;top:6px;bottom:6px;width:2px;background:rgba(247,242,234,.12)}
+.timeline .fill{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(var(--mint),var(--coral));transform-origin:top;transform:scaleY(var(--p,0))}
+.tstep{position:relative}
+.tstep .num{position:absolute;left:-64px;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:700;background:var(--deep);border:2px solid rgba(247,242,234,.2);color:rgba(247,242,234,.5);transition:all .5s var(--ease)}
+.tstep.on .num{background:var(--mint);color:var(--deep);border-color:var(--mint);transform:scale(1.08)}
+.tstep h3{font-size:clamp(24px,2.8vw,32px);color:var(--cream)}
+.tstep p{color:rgba(247,242,234,.68);margin:6px 0 0;max-width:520px}
+
+/* Opiniones */
+.reviews{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.score{font-family:'Fraunces',serif;font-size:clamp(90px,12vw,150px);line-height:.9;color:var(--deep)}
+.score + .stars{font-size:22px}
+.slider{position:relative;min-height:300px}
+.slide{position:absolute;inset:0;opacity:0;transform:translateX(40px) rotate(1deg);transition:opacity .8s var(--ease),transform .8s var(--ease);background:#fff;border-radius:26px;padding:38px;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(15,47,51,.4);pointer-events:none}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+.slide.leave{opacity:0;transform:translateX(-40px) rotate(-1deg)}
+.slide p{font-family:'Fraunces',serif;font-size:clamp(20px,2.2vw,26px);line-height:1.35;margin:14px 0 22px}
+.slide cite{font-style:normal;font-weight:700}
+.slide cite span{font-weight:400;color:var(--soft)}
+.dots{display:flex;gap:8px;margin-top:22px}
+.dots button{width:34px;height:6px;border-radius:3px;border:0;background:var(--line);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.dots button.on::after{content:"";position:absolute;inset:0;background:var(--teal);transform-origin:left;animation:bar 6s linear forwards}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:920px){.reviews{grid-template-columns:1fr;gap:30px}.slider{min-height:340px}}
+@media (max-width:420px){.slider{min-height:400px}.slide{padding:28px}}
+
+/* Horario */
+.hours-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:50px}
+.day{background:#fff;border-radius:18px;padding:20px 18px;border:1px solid var(--line);transition:transform .5s var(--ease),background .4s}
+.day b{display:block;font-family:'Fraunces',serif;font-size:20px;margin-bottom:8px}
+.day span{display:block;font-size:14.5px;color:var(--soft)}
+.day.today{background:var(--deep);color:var(--cream);transform:translateY(-8px)}
+.day.today span{color:rgba(247,242,234,.75)}
+.day.today b::after{content:" · hoy";font-family:'Manrope';font-size:12px;font-weight:600;color:var(--mint)}
+.weekend{margin-top:14px;color:var(--soft);font-size:14.5px}
+@media (max-width:920px){.hours-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.hours-grid{grid-template-columns:1fr}}
+
+/* CTA final */
+.final{background:var(--deep);color:var(--cream);text-align:center;padding:140px 0;position:relative;overflow:hidden}
+.final h2{font-size:clamp(40px,7vw,96px);margin-bottom:26px}
+.final h2 em{font-style:italic;color:var(--mint)}
+.final p{color:rgba(247,242,234,.7);margin:0 0 34px}
+.final .ctas{justify-content:center}
+.final .blob{opacity:.35}
+.contact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:70px;text-align:left;position:relative}
+.contact-row div{border-top:1px solid rgba(247,242,234,.16);padding-top:16px;font-size:15.5px;color:rgba(247,242,234,.8)}
+.contact-row b{display:block;color:var(--mint);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.contact-row a{color:var(--cream);font-weight:700;font-size:20px;text-decoration:none}
+@media (max-width:760px){.contact-row{grid-template-columns:1fr}.final{padding:100px 0}}
+.map{margin-top:40px;border-radius:24px;overflow:hidden;height:340px;position:relative}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.3) contrast(1.05)}
+
+footer{background:#0a1f22;color:rgba(247,242,234,.6);font-size:13.5px;padding:36px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--cream)}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:70;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transform:scale(0);transition:transform .6s var(--ease)}
+.wa.show{transform:scale(1)}
+.wa:hover{transform:scale(1.08)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.fade-up{opacity:1;transform:none}
+  .rv-mask > span,.line-mask > span{transform:none}
+  .clip{clip-path:none}
+  .draw{stroke-dashoffset:0}
+  .toe{transform:none}
+  .curtain{display:none}
+  .wa{transform:none}
+}
+</style>
+</head>
+<body class="hero-dark">
+<div class="progress" id="progress"></div>
+<div class="curtain" id="curtain" aria-hidden="true"><span><i>Clínica Dopereiro</i></span></div>
+<div class="demo"><b>Propuesta de diseño</b> preparada por DaystartIA para Clínica Dopereiro · no es la web oficial</div>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#inicio"><span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="#9fe0cf"><path d="M9.5 21c-2.3 0-3.4-1.9-3-4.4.4-2.1 1.7-3.9 2-6 .3-1.8 1.6-3 3.2-2.9 1.9.1 2.7 1.6 2.5 3.6-.2 1.8-1.1 3.1-1 5 .1 1.6 1.1 2.4.7 3.5-.4.9-2.3 1.2-4.4 1.2z"/><circle cx="15.3" cy="4.6" r="1.3"/><circle cx="17.6" cy="6.1" r="1.05"/><circle cx="19" cy="8.3" r=".9"/></svg></span>Dopereiro</a>
+  <nav class="menu">
+    <a href="#servicios">Servicios</a>
+    <a href="#clinica">La clínica</a>
+    <a href="#visita">Primera visita</a>
+    <a href="#opiniones">Opiniones</a>
+    <a href="#horario">Horario</a>
+  </nav>
+  <a class="btn magnetic" href="tel:+34689786837">Pedir cita <span class="arr">→</span></a>
+</div></header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill fade-up" id="status"><span class="live"></span><span id="statusTxt">Podología en Logroño</span></span>
+      <h1>
+        <span class="line-mask"><span>Pies cuidados,</span></span>
+        <span class="line-mask"><span><em>pasos</em> más</span></span>
+        <span class="line-mask"><span>ligeros.</span></span>
+      </h1>
+      <p class="lead fade-up d1">Clínica de podología en el centro de Logroño. Atención cercana, explicaciones claras y recomendaciones pensadas para su día a día.</p>
+      <div class="ctas fade-up d2">
+        <a class="btn light magnetic" href="tel:+34689786837">Llamar · 689 78 68 37 <span class="arr">→</span></a>
+        <a class="btn line magnetic" href="https://wa.me/34689786837?text=Hola%2C%20quer%C3%ADa%20pedir%20cita%20en%20la%20cl%C3%ADnica" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-art fade-up d3" aria-hidden="true">
+      <svg viewBox="0 0 300 400">
+        <circle class="ring" cx="150" cy="200" r="170"/>
+        <path class="draw" style="--len:900" d="M128 362c-38 0-58-30-52-72 5-34 26-62 31-94 5-32 22-54 52-54 34 0 46 26 42 58-4 32-20 52-18 84 2 26 20 40 12 60-8 16-37 18-67 18z"/>
+        <path class="draw" style="--len:400;transition-delay:.9s" d="M112 300c10 14 34 18 54 10"/>
+        <circle class="toe" cx="196" cy="92" r="17"/>
+        <circle class="toe" cx="226" cy="112" r="12"/>
+        <circle class="toe" cx="245" cy="138" r="10"/>
+        <circle class="toe" cx="256" cy="165" r="8.5"/>
+        <circle class="toe" cx="260" cy="190" r="7"/>
+      </svg>
+      <div class="float-card fc1"><span class="stars">★★★★★</span> 5,0 en Google<small>4 opiniones de pacientes</small></div>
+      <div class="float-card fc2">♿ Clínica accesible<small>Acceso en silla de ruedas</small></div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Quiropodia</span><span>Estudio de la pisada</span><span>Plantillas a medida</span><span>Uñas encarnadas</span><span>Pie diabético</span><span>Podología deportiva</span>
+  <span>Quiropodia</span><span>Estudio de la pisada</span><span>Plantillas a medida</span><span>Uñas encarnadas</span><span>Pie diabético</span><span>Podología deportiva</span>
+</div></div>
+
+<section class="block" id="servicios"><div class="wrap">
+  <div class="eyebrow rv">Servicios</div>
+  <h2 class="big"><span class="rv-mask"><span>Todo lo que sus pies</span></span><span class="rv-mask" style="--d:.1s"><span><em>necesitan</em>, en un sitio.</span></span></h2>
+  <p class="sub rv" style="--d:.2s">Valoramos cada caso en consulta y le proponemos el tratamiento más adecuado para usted.</p>
+  <div class="svc-grid">
+    <article class="svc rv tilt"><span class="n">01</span><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f2f33" stroke-width="2"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z"/></svg></div><h3>Quiropodia</h3><p>Corte y fresado de uñas, durezas y callosidades. Pies cuidados y cómodos.</p></article>
+    <article class="svc rv tilt" style="--d:.08s"><span class="n">02</span><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f2f33" stroke-width="2"><path d="M4 18c3-8 13-8 16 0"/><circle cx="12" cy="8" r="3"/></svg></div><h3>Estudio de la pisada</h3><p>Analizamos cómo apoya y camina, con recomendaciones según su actividad y entrenamiento.</p></article>
+    <article class="svc rv tilt" style="--d:.16s"><span class="n">03</span><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f2f33" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M10 8h4"/></svg></div><h3>Plantillas a medida</h3><p>Soportes plantares personalizados cuando el estudio lo aconseja.</p></article>
+    <article class="svc rv tilt"><span class="n">04</span><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f2f33" stroke-width="2"><path d="M6 20V9a6 6 0 0 1 12 0v11"/><path d="M6 14h12"/></svg></div><h3>Uñas encarnadas</h3><p>Tratamiento de uñas que se clavan o causan molestias.</p></article>
+    <article class="svc rv tilt" style="--d:.08s"><span class="n">05</span><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f2f33" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Pie diabético</h3><p>Revisiones y cuidados preventivos para personas con diabetes.</p></article>
+    <article class="svc rv tilt" style="--d:.16s"><span class="n">06</span><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f2f33" stroke-width="2"><path d="M4 16l5-5 4 4 7-7"/><path d="M15 8h5v5"/></svg></div><h3>Podología deportiva</h3><p>Consejos y seguimiento para corredores y personas que hacen deporte.</p></article>
+  </div>
+  <p class="nota rv">Lista de servicios orientativa; la clínica completará su cartera de tratamientos.</p>
+</div></section>
+
+<section class="block dark" id="clinica"><div class="wrap about">
+  <div class="photo-frame clip rv-clip"><div class="shine"></div><div class="inner"><div class="photo-slot"><div><div class="cam"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#9fe0cf" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg></div><strong>Aquí irá la foto<br>de la clínica</strong><small>La consulta, la fachada o María atendiendo.<br>Nos la envía y la colocamos en este espacio.</small></div></div><span class="photo-tag">FOTO</span></div></div>
+  <div>
+    <div class="eyebrow rv">La clínica</div>
+    <h2 class="big"><span class="rv-mask"><span>Sin prisas.</span></span><span class="rv-mask" style="--d:.1s"><span><em>Con cariño.</em></span></span></h2>
+    <p class="rv" style="--d:.2s">En Clínica Dopereiro le atiende María, podóloga, en una consulta pensada para que esté cómodo desde que entra. Escuchamos, revisamos y le explicamos qué vemos y qué le recomendamos.</p>
+    <div class="feats">
+      <div class="feat rv" style="--d:.1s">Atención personal<small>Tiempo para cada paciente</small></div>
+      <div class="feat rv" style="--d:.18s">Consejos a medida<small>Para su día a día o su deporte</small></div>
+      <div class="feat rv" style="--d:.26s">Clínica accesible<small>Acceso en silla de ruedas</small></div>
+      <div class="feat rv" style="--d:.34s">Cita previa<small>Por teléfono o WhatsApp</small></div>
+    </div>
+    <div class="sellos rv" style="--d:.4s"><span>Podóloga colegiada n.º: pendiente de completar</span><span>N.º de registro sanitario: pendiente</span></div>
+  </div>
+</div></section>
+
+<section class="block steps-wrap" id="visita" style="padding-top:40px"><div class="wrap">
+  <div class="eyebrow rv" style="color:var(--mint)">Su primera visita</div>
+  <h2 class="big" style="color:var(--cream)"><span class="rv-mask"><span>Cuatro pasos,</span></span><span class="rv-mask" style="--d:.1s"><span><em style="color:var(--mint)">cero complicaciones.</em></span></span></h2>
+  <div class="timeline" id="timeline">
+    <div class="rail"><div class="fill" id="fill"></div></div>
+    <div class="tstep"><div class="num">1</div><h3>Pida su cita</h3><p>Llámenos o escríbanos por WhatsApp y buscamos el hueco que mejor le venga.</p></div>
+    <div class="tstep"><div class="num">2</div><h3>Le escuchamos</h3><p>Nos cuenta qué le ocurre, sus hábitos y su actividad.</p></div>
+    <div class="tstep"><div class="num">3</div><h3>Valoración</h3><p>Exploramos el pie y, si hace falta, estudiamos su pisada.</p></div>
+    <div class="tstep"><div class="num">4</div><h3>Tratamiento y consejos</h3><p>Le explicamos el tratamiento y le damos pautas para casa.</p></div>
+  </div>
+</div></section>
+
+<section class="block" id="opiniones"><div class="wrap reviews">
+  <div>
+    <div class="eyebrow rv">Opiniones en Google</div>
+    <div class="score rv" style="--d:.1s"><span id="count">0,0</span></div>
+    <div class="stars rv" style="--d:.2s">★★★★★</div>
+    <p class="sub rv" style="--d:.25s;margin-top:10px">Media de 4 opiniones publicadas en la ficha de Google de la clínica.</p>
+  </div>
+  <div class="rv" style="--d:.15s">
+    <div class="slider" id="slider">
+      <blockquote class="slide active"><span class="stars">★★★★★</span><p>«María es una gran profesional, súper agradable y muy cuidadosa. Te deja los pies perfectos y te atiende con muchísimo cariño.»</p><cite>Cristina C. <span>· Google</span></cite></blockquote>
+      <blockquote class="slide"><span class="stars">★★★★★</span><p>«Muy profesional, me hizo un estudio muy completo y recomendaciones específicas a mi tipo de entrenamiento. Muy recomendable.»</p><cite>María S. <span>· Google</span></cite></blockquote>
+      <blockquote class="slide"><span class="stars">★★★★★</span><p>«Desde el primer momento recibí un trato excepcional, con muchísima amabilidad y atención al detalle. […] La clínica es preciosa y el servicio, impecable.»</p><cite>Pilar T. <span>· Google</span></cite></blockquote>
+      <blockquote class="slide"><span class="stars">★★★★★</span><p>«Gracias por los buenos consejos!!!! Un placer disfrutar de profesionales que saben lo que hacen.»</p><cite>José B. <span>· Google</span></cite></blockquote>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</div></section>
+
+<section class="block" id="horario" style="padding-top:20px"><div class="wrap">
+  <div class="eyebrow rv">Horario</div>
+  <h2 class="big"><span class="rv-mask"><span>Cuándo <em>encontrarnos</em></span></span></h2>
+  <div class="hours-grid" id="hours">
+    <div class="day rv" data-d="1"><b>Lunes</b><span>10:00–14:00</span><span>16:00–20:00</span></div>
+    <div class="day rv" data-d="2" style="--d:.06s"><b>Martes</b><span>9:00–14:00</span><span>15:00–18:00</span></div>
+    <div class="day rv" data-d="3" style="--d:.12s"><b>Miércoles</b><span>8:00–15:30</span></div>
+    <div class="day rv" data-d="4" style="--d:.18s"><b>Jueves</b><span>10:00–14:00</span><span>16:00–20:00</span></div>
+    <div class="day rv" data-d="5" style="--d:.24s"><b>Viernes</b><span>8:00–15:30</span></div>
+  </div>
+  <p class="weekend rv">Sábados y domingos cerrado · Siempre con cita previa.</p>
+</div></section>
+
+<section class="final" id="contacto">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap" style="position:relative">
+    <h2><span class="rv-mask"><span>¿Damos el</span></span><span class="rv-mask" style="--d:.1s"><span><em>primer paso?</em></span></span></h2>
+    <p class="rv" style="--d:.2s">Cuéntenos qué le ocurre y le daremos cita lo antes posible.</p>
+    <div class="ctas rv" style="--d:.3s">
+      <a class="btn light magnetic" href="tel:+34689786837">Llamar · 689 78 68 37 <span class="arr">→</span></a>
+      <a class="btn line magnetic" href="https://wa.me/34689786837" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="contact-row">
+      <div class="rv"><b>Teléfono</b><a href="tel:+34689786837">689 78 68 37</a></div>
+      <div class="rv" style="--d:.08s"><b>Dirección</b>C. Presidente Leopoldo Calvo Sotelo, 6, 2º dcha<br>26003 Logroño</div>
+      <div class="rv" style="--d:.16s"><b>Cómo llegar</b><a href="https://www.google.com/maps/search/?api=1&query=CLINICA%20DOPEREIRO%20Logro%C3%B1o" target="_blank" rel="noopener" style="font-size:16px;text-decoration:underline">Abrir en Google Maps</a></div>
+    </div>
+    <div class="map rv"><iframe title="Mapa de Clínica Dopereiro" loading="lazy" src="https://www.google.com/maps?q=CLINICA+DOPEREIRO,+Calle+Pdte.+Leopoldo+Calvo+Sotelo+6,+Logro%C3%B1o&output=embed"></iframe></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span><b>Clínica Dopereiro</b> · Podología en Logroño · Registro sanitario y n.º de colegiada: pendientes de completar</span>
+  <span>La información de esta web es orientativa y no sustituye a una valoración profesional. · Propuesta de diseño · DaystartIA</span>
+</div></footer>
+
+<a class="wa" id="wa" href="https://wa.me/34689786837" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+
+  // Cortina + entrada del hero
+  const curtain = document.getElementById('curtain');
+  const start = () => { curtain.classList.add('up'); setTimeout(()=>document.body.classList.add('ready'), reduce?0:350); setTimeout(()=>curtain.remove(), 1600); };
+  if (reduce) { curtain.remove(); document.body.classList.add('ready'); } else { setTimeout(start, 700); }
+
+  // Estado abierto/cerrado (hora de Madrid)
+  const horario = {1:[[600,840],[960,1200]],2:[[540,840],[900,1080]],3:[[480,930]],4:[[600,840],[960,1200]],5:[[480,930]]};
+  try {
+    const parts = new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    const wd = {lun:1,mar:2,'mié':3,jue:4,vie:5,'sáb':6,dom:0}[parts.find(p=>p.type==='weekday').value.replace('.','')];
+    const mins = (+parts.find(p=>p.type==='hour').value)*60 + (+parts.find(p=>p.type==='minute').value);
+    const open = (horario[wd]||[]).some(([a,b])=>mins>=a&&mins<b);
+    const pill = document.getElementById('status');
+    document.getElementById('statusTxt').textContent = open ? 'Abierto ahora · Podología en Logroño' : 'Ahora cerrado · Pida cita por WhatsApp';
+    if (!open) pill.classList.add('closed');
+    const today = document.querySelector('.day[data-d="'+wd+'"]'); if (today) today.classList.add('today');
+  } catch(e) {}
+
+  // Reveals al hacer scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv,.rv-mask').forEach(el => io.observe(el));
+  // clip-path oculta el elemento al observador: se observa su contenedor
+  document.querySelectorAll('.clip').forEach(el => new IntersectionObserver((es,o) => es.forEach(e => { if (e.isIntersecting) { el.classList.add('in'); o.disconnect(); } }), {threshold:.2}).observe(el.parentElement));
+
+  // Contador de la nota
+  const cnt = document.getElementById('count');
+  new IntersectionObserver((es,o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect();
+    if (reduce) { cnt.textContent='5,0'; return; }
+    const t0 = performance.now(); const step = t => { const k = Math.min(1,(t-t0)/1400); const v = 5*(1-Math.pow(1-k,3)); cnt.textContent = v.toFixed(1).replace('.',','); if (k<1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+  }), {threshold:.6}).observe(cnt);
+
+  // Scroll: barra de progreso, cabecera, línea de tiempo, botón WhatsApp
+  const bar = document.getElementById('progress'), nav = document.getElementById('nav'), wa = document.getElementById('wa');
+  const tl = document.getElementById('timeline'), fill = document.getElementById('fill'), tsteps = [...tl.querySelectorAll('.tstep')];
+  const onScroll = () => {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (h>0 ? y/h : 0) + ')';
+    nav.classList.toggle('solid', y > innerHeight*.8);
+    wa.classList.toggle('show', y > 300);
+    const r = tl.getBoundingClientRect(); const p = Math.max(0, Math.min(1, (innerHeight*.6 - r.top) / r.height));
+    fill.style.setProperty('--p', p);
+    tsteps.forEach(s => { const sr = s.getBoundingClientRect(); s.classList.toggle('on', sr.top < innerHeight*.6); });
+  };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Carrusel de opiniones
+  const slides = [...document.querySelectorAll('.slide')], dots = document.getElementById('dots'); let i = 0, timer;
+  slides.forEach((_,k) => { const b = document.createElement('button'); b.setAttribute('aria-label','Opinión '+(k+1)); b.onclick = () => go(k); dots.appendChild(b); });
+  const go = n => { if (n===i && dots.children[i].classList.contains('on')) return; slides[i].classList.remove('active'); slides[i].classList.add('leave'); const prev = slides[i]; setTimeout(()=>prev.classList.remove('leave'), 800);
+    dots.children[i].classList.remove('on'); i = n; slides[i].classList.add('active'); void dots.children[i].offsetWidth; dots.children[i].classList.add('on'); clearTimeout(timer); if (!reduce) timer = setTimeout(()=>go((i+1)%slides.length), 6000); };
+  dots.children[0].classList.add('on'); if (!reduce) timer = setTimeout(()=>go(1), 6000);
+
+  // Tarjetas con inclinación 3D y brillo que sigue al ratón
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.tilt').forEach(c => {
+      c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); const x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+        c.style.transform = 'rotateX('+((.5-y)*8)+'deg) rotateY('+((x-.5)*10)+'deg) translateY(-4px)'; c.style.setProperty('--mx', x*100+'%'); c.style.setProperty('--my', y*100+'%'); });
+      c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+    });
+    // Botones magnéticos
+    document.querySelectorAll('.magnetic').forEach(b => {
+      b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.setProperty('--x', (e.clientX-r.left-r.width/2)*.25+'px'); b.style.setProperty('--y', (e.clientY-r.top-r.height/2)*.35+'px'); });
+      b.addEventListener('mouseleave', () => { b.style.setProperty('--x','0px'); b.style.setProperty('--y','0px'); });
+    });
+  }
+})();
+</script>
+</body>
+</html>
