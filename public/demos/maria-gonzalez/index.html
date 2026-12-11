@@ -12,55 +12,58 @@
 <style>
   :root{
     --teal:#10a8a6; --teal2:#0a7d86; --teal-cl:#e3f6f5; --morado:#5b2d8e; --morado2:#3c1d63;
-    --coral:#e5636a; --coral-cl:#fdecec; --fondo:#f5fafa; --blanco:#fff; --tinta:#13262b; --suave:#5a6d72; --linea:#dfeaeb;
+    --coral:#e5636a; --coral-cl:#fdecec; --fondo:#f5fafa; --blanco:#fff; --tinta:#13262b; --suave:#536569; --linea:#dfeaeb;
     --grad:linear-gradient(135deg,#16c3b8 0%,#0f8fa6 55%,#5b2d8e 120%);
+    --ease:cubic-bezier(0.23,1,0.32,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--blanco);color:var(--tinta);line-height:1.65;-webkit-font-smoothing:antialiased}
   img{display:block;max-width:100%}
   a{color:inherit}
-  h1,h2,h3{font-weight:700;line-height:1.12;letter-spacing:-.025em}
+  ::selection{background:#bfe9e6;color:var(--tinta)}
+  :focus-visible{outline:2.5px solid var(--teal2);outline-offset:3px;border-radius:8px}
+  h1,h2,h3{font-weight:700;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+  p{text-wrap:pretty}
   .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-  section{padding:100px 0}
-  .etiqueta{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal2)}
-  .etiqueta::before{content:"";width:22px;height:2px;background:var(--coral);border-radius:2px}
+  section{padding:104px 0}
   .cabecera{max-width:660px;margin-bottom:52px}
-  .cabecera h2{font-size:clamp(2rem,4vw,2.85rem);margin-top:14px}
-  .cabecera p{color:var(--suave);margin-top:14px;font-size:1.05rem}
+  .cabecera h2{font-size:clamp(2rem,4vw,2.85rem)}
+  .cabecera p{color:var(--suave);margin-top:16px;font-size:1.05rem;max-width:56ch}
   .firma{font-family:"Dancing Script",cursive;font-weight:700;letter-spacing:0}
 
   .demo{background:var(--morado2);color:#d8c9ec;font-size:.8rem;text-align:center;padding:7px 16px}
   .demo b{color:#fff;font-weight:600}
 
   /* cabecera */
-  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--linea)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
   .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
   .marca .logo{width:44px;height:44px;border-radius:50%;background:var(--grad);display:grid;place-items:center;flex:none}
-  .marca .logo svg{width:24px;height:24px}
   .marca .nombre{white-space:nowrap;font-family:"Dancing Script",cursive;font-size:1.65rem;font-weight:700;line-height:1;color:var(--tinta)}
   .marca small{display:block;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal2);margin-top:3px}
   .menu{display:flex;gap:28px;list-style:none;font-size:.92rem;font-weight:600}
-  .menu a{text-decoration:none;color:var(--suave);white-space:nowrap;transition:color .2s}
-  .menu a:hover{color:var(--teal2)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font-family:inherit;font-weight:700;font-size:.95rem;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,color .2s;white-space:nowrap}
+  .menu a{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:7px;color:var(--suave);white-space:nowrap;transition:color 200ms ease,text-decoration-color 200ms ease}
+  .menu a:hover{color:var(--tinta);text-decoration-color:var(--coral)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font-family:inherit;font-weight:700;font-size:.95rem;text-decoration:none;border:0;cursor:pointer;transition:transform 160ms var(--ease),background-color 200ms ease,color 200ms ease,border-color 200ms ease;white-space:nowrap}
+  .btn:active{transform:scale(.97)}
   .btn svg{width:18px;height:18px}
-  .btn-prim{background:var(--teal2);color:#fff;box-shadow:0 10px 24px -10px rgba(10,125,134,.7)}
-  .btn-prim:hover{transform:translateY(-2px);background:#086c74}
+  .btn-prim{background:var(--teal2);color:#fff;box-shadow:0 10px 24px -12px rgba(10,125,134,.7)}
+  .btn-prim:hover{background:#086c74}
   .btn-wa{background:#fff;color:var(--tinta);border:1.5px solid var(--linea)}
-  .btn-wa:hover{border-color:#25d366;color:#128c4b}
+  .btn-wa:hover{border-color:#25d366;color:#0f7a41}
+  @media (hover:hover){ .btn:hover{transform:translateY(-2px)} .btn:hover:active{transform:translateY(-2px) scale(.97)} }
 
   /* hero */
-  .hero{padding:72px 0 96px;background:radial-gradient(900px 500px at 100% 0%,var(--teal-cl),transparent 70%),radial-gradient(600px 400px at 0% 100%,#f1eaf9,transparent 70%)}
+  .hero{padding:72px 0 104px;background:radial-gradient(900px 500px at 100% 0%,var(--teal-cl),transparent 70%),radial-gradient(600px 400px at 0% 100%,#f1eaf9,transparent 70%)}
   .hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
-  .hero h1{font-size:clamp(2.6rem,5.4vw,4.2rem);margin-top:18px}
-  .hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .lead{font-size:1.12rem;color:var(--suave);max-width:520px;margin:22px 0 34px}
+  .hero h1{font-size:clamp(2.6rem,5.4vw,4.2rem);letter-spacing:-.035em}
+  .hero h1 em{font-style:normal;color:var(--teal2)}
+  .hero .lead{font-size:1.12rem;color:var(--suave);max-width:50ch;margin:22px 0 34px}
   .ctas{display:flex;flex-wrap:wrap;gap:12px}
   .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
-  .chips span{font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--linea);color:var(--suave)}
-  .chips span b{color:var(--coral)}
+  .chips span{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--linea);color:var(--suave)}
+  .chips span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--coral)}
   .hero .foto{position:relative}
   .hero .foto .marco{border-radius:28px;overflow:hidden;aspect-ratio:5/4;box-shadow:0 40px 80px -40px rgba(19,38,43,.45)}
   .hero .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
@@ -71,39 +74,41 @@
   .hero .burbuja{position:absolute;right:-18px;top:28px;background:var(--grad);color:#fff;border-radius:18px;padding:14px 18px;font-size:.85rem;font-weight:600;line-height:1.35;box-shadow:0 20px 40px -18px rgba(91,45,142,.6)}
   .hero .burbuja .firma{display:block;font-size:1.5rem;line-height:1}
 
-  /* servicios */
+  /* tratamientos: lista editorial en lugar de rejilla de tarjetas */
   .servicios{background:var(--fondo)}
-  .rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .serv{background:#fff;border:1px solid var(--linea);border-radius:22px;padding:30px 28px;transition:transform .25s,box-shadow .25s,border-color .25s}
-  .serv:hover{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(10,125,134,.45);border-color:#bfe6e4}
-  .serv .ico{width:50px;height:50px;border-radius:14px;background:var(--teal-cl);display:grid;place-items:center;margin-bottom:20px}
-  .serv .ico svg{width:24px;height:24px;stroke:var(--teal2)}
-  .serv h3{font-size:1.18rem}
-  .serv p{color:var(--suave);font-size:.95rem;margin-top:8px}
-  .serv.destacado{background:var(--grad);color:#fff;border:0}
-  .serv.destacado .ico{background:rgba(255,255,255,.18)}
-  .serv.destacado .ico svg{stroke:#fff}
-  .serv.destacado p{color:rgba(255,255,255,.88)}
+  .servicios .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:72px;align-items:start}
+  .servicios .cabecera{position:sticky;top:128px;margin-bottom:0}
+  .lista{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+  .serv{padding:28px 0 30px;border-top:1px solid #cfe2e2;display:grid;grid-template-columns:40px 1fr;gap:6px 16px;align-content:start}
+  .serv .ico{grid-row:span 2;width:40px;height:40px;border-radius:12px;background:var(--teal-cl);display:grid;place-items:center;transition:background-color 200ms ease}
+  .serv .ico svg{width:21px;height:21px;stroke:var(--teal2);transition:stroke 200ms ease}
+  .serv:hover .ico{background:var(--teal2)}
+  .serv:hover .ico svg{stroke:#fff}
+  .serv h3{font-size:1.12rem;align-self:center}
+  .serv p{color:var(--suave);font-size:.94rem}
 
   /* pisada */
   .pisada .grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:64px;align-items:center}
+  .pisada h2{font-size:clamp(2rem,4vw,2.8rem)}
+  .pisada h2 span{color:var(--teal2)}
+  .pisada .intro{color:var(--suave);margin:16px 0 30px;font-size:1.04rem;max-width:52ch}
   .pisada .foto{border-radius:28px;overflow:hidden;aspect-ratio:3/2}
   .pisada .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-  .pasos{list-style:none;margin-top:8px;display:grid;gap:22px;counter-reset:p}
-  .pasos li{display:grid;grid-template-columns:46px 1fr;gap:16px;counter-increment:p}
-  .pasos li::before{content:counter(p,decimal-leading-zero);width:46px;height:46px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal2);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+  .pasos{list-style:none;display:grid;gap:22px;counter-reset:p}
+  .pasos li{display:grid;grid-template-columns:44px 1fr;gap:16px;counter-increment:p}
+  .pasos li::before{content:counter(p);width:44px;height:44px;border-radius:50%;background:var(--teal-cl);color:var(--teal2);display:grid;place-items:center;font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums}
   .pasos b{display:block;font-size:1.05rem}
   .pasos span{color:var(--suave);font-size:.95rem}
 
   /* bienestar */
   .bienestar{background:var(--morado2);color:#fff;position:relative;overflow:hidden}
-  .bienestar::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(22,195,184,.35),transparent 65%);right:-250px;top:-300px}
-  .bienestar .etiqueta{color:#8ee6df}
-  .bienestar .cabecera p{color:#cdbfe2}
-  .bienestar .rejilla{position:relative}
-  .bien{border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:32px 28px;background:rgba(255,255,255,.05)}
-  .bien .num{font-family:"Dancing Script",cursive;font-size:2.4rem;color:#8ee6df;line-height:1}
-  .bien h3{font-size:1.3rem;margin-top:12px}
+  .bienestar::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(22,195,184,.32),transparent 65%);right:-250px;top:-300px}
+  .bienestar .cabecera{position:relative}
+  .bienestar .cabecera p{color:#d4c8e6}
+  .bienestar .rejilla{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+  .bien{border-top:1px solid rgba(255,255,255,.24);padding-top:28px}
+  .bien .num{font-family:"Dancing Script",cursive;font-size:2.5rem;color:#8ee6df;line-height:1}
+  .bien h3{font-size:1.25rem;margin-top:14px}
   .bien p{color:#d8cdea;font-size:.95rem;margin-top:8px}
 
   /* sobre maria */
@@ -112,10 +117,10 @@
   .maria .foto img{border-radius:28px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;background:#e9eeee}
   .maria .foto .sello{position:absolute;right:-20px;bottom:30px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 20px 40px -18px rgba(19,38,43,.35);font-size:.82rem;color:var(--suave)}
   .maria .foto .sello b{display:block;color:var(--tinta);font-size:1rem}
-  .maria h2{font-size:clamp(2rem,4vw,2.8rem);margin-top:14px}
+  .maria h2{font-size:clamp(2rem,4vw,2.8rem)}
   .maria h2 .firma{color:var(--teal2);font-size:1.15em}
-  .maria p{color:var(--suave);margin-top:16px;font-size:1.04rem}
-  .cita{margin-top:28px;padding:22px 26px;border-left:3px solid var(--coral);background:var(--coral-cl);border-radius:0 16px 16px 0;font-weight:600;color:var(--tinta)}
+  .maria p{color:var(--suave);margin-top:16px;font-size:1.04rem;max-width:60ch}
+  .cita{margin-top:28px;padding:22px 26px;background:var(--coral-cl);border-radius:16px;font-weight:600;font-size:1.08rem;color:var(--tinta)}
   .aseg{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
   .aseg small{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-right:4px}
   .aseg span{font-size:.86rem;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--linea)}
@@ -124,7 +129,9 @@
   .consejos{background:var(--fondo)}
   .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .tip{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--linea)}
-  .tip img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .tip figure{overflow:hidden;aspect-ratio:4/5}
+  .tip img{width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--ease)}
+  .tip:hover img{transform:scale(1.03)}
   .tip div{padding:22px 24px 26px}
   .tip p{color:var(--suave);font-size:.93rem}
   .tip b{display:block;margin-bottom:6px;font-size:1.02rem}
@@ -135,43 +142,56 @@
   details{border-bottom:1px solid var(--linea);padding:22px 0}
   summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:1.08rem}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--teal2);transition:transform .25s}
+  summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--teal2);transition:transform 250ms var(--ease)}
   details[open] summary::after{transform:rotate(45deg)}
-  details p{color:var(--suave);margin-top:12px}
+  details p{color:var(--suave);margin-top:12px;max-width:68ch}
 
   /* contacto */
   .contacto{background:var(--grad);color:#fff}
   .contacto .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:stretch}
   .contacto h2{font-size:clamp(2.1rem,4.4vw,3.1rem)}
-  .contacto .lead{color:rgba(255,255,255,.88);margin:16px 0 32px;font-size:1.08rem;max-width:460px}
+  .contacto .lead{color:rgba(255,255,255,.9);margin:16px 0 32px;font-size:1.08rem;max-width:460px}
   .datos{display:grid;gap:18px;margin-bottom:34px}
   .datos div{display:flex;gap:14px;align-items:flex-start}
   .datos svg{width:22px;height:22px;flex:none;margin-top:3px;stroke:#fff}
   .datos b{display:block}
-  .datos span{color:rgba(255,255,255,.85);font-size:.95rem}
+  .datos span{color:rgba(255,255,255,.88);font-size:.95rem}
   .contacto .btn-prim{background:#fff;color:var(--teal2);box-shadow:none}
   .contacto .btn-prim:hover{background:var(--coral-cl)}
-  .contacto .btn-wa{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .contacto .btn-wa{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
   .contacto .btn-wa:hover{border-color:#fff;color:#fff}
+  .contacto :focus-visible{outline-color:#fff}
   .mapa{border-radius:24px;overflow:hidden;min-height:380px;background:rgba(255,255,255,.15)}
   .mapa iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
 
-  footer{background:var(--tinta);color:#9fb2b6;padding:56px 0 110px;font-size:.9rem}
+  footer{background:var(--tinta);color:#a9bbbf;padding:56px 0 110px;font-size:.9rem}
   footer .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
   footer b{display:block;color:#fff;margin-bottom:6px}
+  footer a{text-underline-offset:4px}
   footer .legal{border-top:1px solid #29414a;margin-top:40px;padding-top:22px;font-size:.8rem}
 
   .barra{display:none}
   svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
-  .rev{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-  .rev.ok{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  /* un solo momento animado: la entrada de la portada */
+  @keyframes sube{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes destapa{from{clip-path:inset(10% 10% 10% 10% round 28px)}to{clip-path:inset(0 0 0 0 round 28px)}}
+  @keyframes acerca{from{transform:scale(1.08)}to{transform:none}}
+  .hero .texto > *{animation:sube 800ms var(--ease) both}
+  .hero .texto > :nth-child(2){animation-delay:70ms}
+  .hero .texto > :nth-child(3){animation-delay:140ms}
+  .hero .texto > :nth-child(4){animation-delay:210ms}
+  .hero .marco{animation:destapa 1100ms var(--ease) 100ms both}
+  .hero .marco img{animation:acerca 1400ms var(--ease) 100ms both}
+  .hero .burbuja,.hero .tarjeta{animation:sube 700ms var(--ease) 650ms both}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
   @media (max-width:960px){
     .menu{display:none}
-    .hero .grid,.pisada .grid,.maria .grid,.contacto .grid{grid-template-columns:1fr;gap:44px}
-    .rejilla,.tips{grid-template-columns:1fr 1fr}
+    .hero .grid,.pisada .grid,.maria .grid,.contacto .grid,.servicios .wrap{grid-template-columns:1fr;gap:44px}
+    .servicios .cabecera{position:static}
+    .tips{grid-template-columns:1fr 1fr}
+    .bienestar .rejilla{grid-template-columns:1fr;gap:28px}
     .hero .tarjeta{left:12px}
     .hero .burbuja{right:12px}
     .maria .foto{max-width:420px}
@@ -181,14 +201,15 @@
     section{padding:72px 0}
     .nav{height:66px}
     .nav .btn{display:none}
-    .rejilla,.tips,footer .grid{grid-template-columns:1fr}
+    .lista,.tips,footer .grid{grid-template-columns:1fr}
     .hero{padding:44px 0 72px}
     .hero .tarjeta{position:static;max-width:none;margin-top:14px;box-shadow:0 10px 30px -16px rgba(19,38,43,.35)}
     .hero .foto .marco{aspect-ratio:4/3.4}
     .hero .burbuja{top:14px;right:14px;font-size:.78rem;padding:10px 14px}
     .hero .burbuja .firma{font-size:1.2rem}
     .barra{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:var(--tinta);border-radius:18px;padding:8px;gap:6px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5)}
-    .barra a{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;text-decoration:none;font-size:.74rem;font-weight:600;padding:8px 4px;border-radius:12px}
+    .barra a{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;text-decoration:none;font-size:.74rem;font-weight:600;padding:8px 4px;border-radius:12px;transition:transform 160ms var(--ease)}
+    .barra a:active{transform:scale(.95)}
     .barra a:first-child{background:var(--teal2)}
     .barra svg{width:20px;height:20px}
   }
@@ -210,7 +231,7 @@
 <header>
   <div class="wrap nav">
     <a class="marca" href="#inicio">
-      <span class="logo" style="color:#fff;font-weight:800;font-size:.95rem;letter-spacing:.02em">MG</span>
+      <span class="logo" style="color:#fff;font-weight:800;font-size:.95rem">MG</span>
       <span><span class="nombre">María González</span><small>Centro de Podología</small></span>
     </a>
     <ul class="menu">
@@ -227,16 +248,15 @@
 <main>
 <section class="hero" id="inicio">
   <div class="wrap grid">
-    <div>
-      <span class="etiqueta">Podología en Benavente</span>
+    <div class="texto">
       <h1>Cada paso que no duele es <em>una decisión a tiempo</em></h1>
-      <p class="lead">En el Centro de Podología María González cada consulta empieza con una evaluación completa. No aliviamos solo los síntomas: buscamos la causa para que el cambio sea real.</p>
+      <p class="lead">En nuestra consulta de Benavente cada visita empieza con una evaluación completa. No aliviamos solo los síntomas: buscamos la causa para que el cambio sea real.</p>
       <div class="ctas">
         <a class="btn btn-prim" href="tel:+34671554813"><svg><use href="#i-tel"/></svg>Pedir cita</a>
         <a class="btn btn-wa" href="https://wa.me/34671554813?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20cita" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
       </div>
       <div class="chips">
-        <span><b>✓</b> Podología</span><span><b>✓</b> Nutrición</span><span><b>✓</b> Pilates</span><span><b>✓</b> Mindfulness</span>
+        <span>Podología</span><span>Nutrición</span><span>Pilates</span><span>Mindfulness</span>
       </div>
     </div>
     <div class="foto">
@@ -252,38 +272,38 @@
 
 <section class="servicios" id="servicios">
   <div class="wrap">
-    <div class="cabecera rev">
-      <span class="etiqueta">Tratamientos</span>
+    <div class="cabecera">
+
       <h2>Cuidamos tus pies de forma integral</h2>
       <p>Detectamos desequilibrios, deformidades y alteraciones desde su inicio. No hace falta esperar a sentir molestias para venir.</p>
     </div>
-    <div class="rejilla">
-      <article class="serv rev">
+    <div class="lista">
+      <article class="serv">
         <div class="ico"><svg viewBox="0 0 24 24"><use href="#i-pie"/></svg></div>
         <h3>Quiropodia</h3>
         <p>Eliminación de durezas, callos y helomas, y cuidado de la piel del talón para evitar grietas.</p>
       </article>
-      <article class="serv rev">
+      <article class="serv">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h10l-1 9a4 4 0 0 1-8 0z"/><path d="M9 21h6"/><path d="M12 16v5"/></svg></div>
         <h3>Uñas encarnadas</h3>
         <p>Tratamiento de la onicocriptosis y de las encarnaciones de repetición, y consejo sobre el corte correcto.</p>
       </article>
-      <article class="serv destacado rev">
+      <article class="serv">
         <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
         <h3>Estudio de la pisada</h3>
         <p>Análisis biomecánico en plataforma para detectar el origen del dolor y diseñar tu soporte plantar.</p>
       </article>
-      <article class="serv rev">
+      <article class="serv">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 16c3-1 5-5 8-5s5 4 8 5"/><path d="M4 20h16"/><path d="M8 7l1 2M12 5v3M16 7l-1 2"/></svg></div>
         <h3>Fascitis plantar y talalgia</h3>
         <p>Valoración con pruebas y exploración. Tratamos con soporte plantar y, cuando está indicado, con laserterapia.</p>
       </article>
-      <article class="serv rev">
+      <article class="serv">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3c4 4 6 7 6 10a6 6 0 0 1-12 0c0-3 2-6 6-10z"/></svg></div>
         <h3>Hongos e infecciones</h3>
         <p>Diagnóstico y tratamiento de micosis, queratolisis punctata, hiperhidrosis y mal olor del pie.</p>
       </article>
-      <article class="serv rev">
+      <article class="serv">
         <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 8c-3 0-4 3-4 6 0 2 2 2 2 2v5h4v-5s3 0 3-3c0-3-2-5-5-5z"/></svg></div>
         <h3>Embarazo e infancia</h3>
         <p>Atención en el embarazo, cuando cambian la carga y la postura, y revisiones de la pisada en niños.</p>
@@ -294,11 +314,11 @@
 
 <section class="pisada" id="pisada">
   <div class="wrap grid">
-    <div class="foto rev"><img src="/demos/maria-gonzalez/img/p8.jpg" alt="Paciente sobre la plataforma de análisis de la pisada"></div>
-    <div class="rev">
-      <span class="etiqueta">Estudio biomecánico</span>
-      <h2 style="font-size:clamp(2rem,4vw,2.8rem);margin-top:14px">Aliviar el dolor está bien. <span style="color:var(--teal2)">Prevenirlo está mejor.</span></h2>
-      <p style="color:var(--suave);margin:16px 0 30px;font-size:1.04rem">Un buen tratamiento podológico no se queda en los síntomas: resuelve causas. Así es una primera visita:</p>
+    <div class="foto"><img src="/demos/maria-gonzalez/img/p8.jpg" alt="Paciente sobre la plataforma de análisis de la pisada"></div>
+    <div>
+
+      <h2>Aliviar el dolor está bien. <span>Prevenirlo está mejor.</span></h2>
+      <p class="intro">Un buen tratamiento podológico no se queda en los síntomas: resuelve causas. Así es una primera visita:</p>
       <ol class="pasos">
         <li><div><b>Escuchamos y exploramos</b><span>Historia clínica, calzado, actividad y exploración del pie y del tobillo.</span></div></li>
         <li><div><b>Analizamos tu pisada</b><span>Estudio en plataforma, en estática y en dinámica, para ver cómo repartes la carga.</span></div></li>
@@ -311,27 +331,27 @@
 
 <section class="bienestar" id="bienestar">
   <div class="wrap">
-    <div class="cabecera rev">
-      <span class="etiqueta">Más que podología</span>
+    <div class="cabecera">
+
       <h2>Tu bienestar empieza por los pies… y sigue por todo lo demás</h2>
       <p>En el centro también encontrarás un enfoque global de la salud, con profesionales que trabajan en equipo.</p>
     </div>
     <div class="rejilla">
-      <article class="bien rev"><div class="num">Nutrición</div><h3>Comer bien, sentirte mejor</h3><p>Pautas de alimentación adaptadas a ti, para tu peso, tu energía y la carga que soportan tus articulaciones.</p></article>
-      <article class="bien rev"><div class="num">Pilates</div><h3>Postura y fuerza</h3><p>Clases para mejorar la estabilidad, el control postural y la musculatura que acompaña cada paso.</p></article>
-      <article class="bien rev"><div class="num">Mindfulness</div><h3>Cuidar también la mente</h3><p>Sesiones para reducir el estrés y aprender a escuchar a tu cuerpo. Invertir tiempo en cuidarte es multiplicarlo.</p></article>
+      <article class="bien"><div class="num">Nutrición</div><h3>Comer bien, sentirte mejor</h3><p>Pautas de alimentación adaptadas a ti, para tu peso, tu energía y la carga que soportan tus articulaciones.</p></article>
+      <article class="bien"><div class="num">Pilates</div><h3>Postura y fuerza</h3><p>Clases para mejorar la estabilidad, el control postural y la musculatura que acompaña cada paso.</p></article>
+      <article class="bien"><div class="num">Mindfulness</div><h3>Cuidar también la mente</h3><p>Sesiones para reducir el estrés y aprender a escuchar a tu cuerpo. Invertir tiempo en cuidarte es multiplicarlo.</p></article>
     </div>
   </div>
 </section>
 
 <section class="maria" id="maria">
   <div class="wrap grid">
-    <div class="foto rev">
+    <div class="foto">
       <img src="/demos/maria-gonzalez/img/maria.jpg" alt="María González Tejedor, podóloga del centro">
       <div class="sello"><b>María González Tejedor</b>Podóloga colegiada</div>
     </div>
-    <div class="rev">
-      <span class="etiqueta">Quién te atiende</span>
+    <div>
+
       <h2>Hola, soy <span class="firma">María</span></h2>
       <p>Mi misión es darte una orientación podológica clara, con un diagnóstico preciso y un tratamiento eficaz. Me gusta explicar cada paso y enseñarte pequeños gestos diarios para mantener tus pies sanos.</p>
       <p>En la consulta de Benavente atiendo a deportistas, a embarazadas, a niños y a personas mayores. A cada uno le dedico el tiempo que necesita.</p>
@@ -343,14 +363,14 @@
 
 <section class="consejos" id="consejos">
   <div class="wrap">
-    <div class="cabecera rev">
-      <span class="etiqueta">Consejos de la consulta</span>
+    <div class="cabecera">
+
       <h2>Pequeños gestos, pies más sanos</h2>
     </div>
     <div class="tips">
-      <article class="tip rev"><img src="/demos/maria-gonzalez/img/p1.jpg" alt="Hidratar tus pies es cuidar la piel que te sostiene" loading="lazy"><div><b>Hidrata el talón cada noche</b><p>Usa cremas específicas con urea al 15–20 % y evita aplicarlas entre los dedos.</p></div></article>
-      <article class="tip rev"><img src="/demos/maria-gonzalez/img/p6.jpg" alt="Cortar las uñas en curva no es lo correcto" loading="lazy"><div><b>Corta las uñas rectas</b><p>Redondearlas es uno de los errores más comunes y favorece las encarnaciones e infecciones.</p></div></article>
-      <article class="tip rev"><img src="/demos/maria-gonzalez/img/p7.jpg" alt="Elegir calcetines adecuados también es prevención" loading="lazy"><div><b>Elige bien tus calcetines</b><p>Materiales naturales, sin costuras y con buen ajuste: menos humedad, menos hongos y menos ampollas.</p></div></article>
+      <article class="tip"><figure><img src="/demos/maria-gonzalez/img/p1.jpg" alt="Hidratar tus pies es cuidar la piel que te sostiene" loading="lazy"></figure><div><b>Hidrata el talón cada noche</b><p>Usa cremas específicas con urea al 15–20 % y evita aplicarlas entre los dedos.</p></div></article>
+      <article class="tip"><figure><img src="/demos/maria-gonzalez/img/p6.jpg" alt="Cortar las uñas en curva no es lo correcto" loading="lazy"></figure><div><b>Corta las uñas rectas</b><p>Redondearlas es uno de los errores más comunes y favorece las encarnaciones e infecciones.</p></div></article>
+      <article class="tip"><figure><img src="/demos/maria-gonzalez/img/p7.jpg" alt="Elegir calcetines adecuados también es prevención" loading="lazy"></figure><div><b>Elige bien tus calcetines</b><p>Materiales naturales, sin costuras y con buen ajuste: menos humedad, menos hongos y menos ampollas.</p></div></article>
     </div>
     <div class="ig"><a class="btn btn-wa" href="https://www.instagram.com/c.podologia.maria.gonzalez/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Más consejos en @c.podologia.maria.gonzalez</a></div>
   </div>
@@ -358,11 +378,11 @@
 
 <section id="preguntas">
   <div class="wrap">
-    <div class="cabecera rev" style="margin-left:auto;margin-right:auto;text-align:center">
-      <span class="etiqueta">Preguntas frecuentes</span>
+    <div class="cabecera" style="margin-left:auto;margin-right:auto;text-align:center">
+
       <h2>Lo que más nos preguntáis</h2>
     </div>
-    <div class="faq rev">
+    <div class="faq">
       <details open><summary>¿Puedo ir al podólogo si estoy embarazada?</summary><p>Sí, y de hecho es muy recomendable. Durante el embarazo aumentan la carga y los cambios posturales, y eso puede afectar a pies y tobillos. Una atención personalizada ayuda a prevenir molestias.</p></details>
       <details><summary>¿Por qué me duelen los talones al levantarme?</summary><p>Puede deberse a una fascitis plantar, una inflamación frecuente que no siempre avisa. La valoramos con pruebas y exploración, y suele mejorar con soporte plantar o, en ocasiones, con laserterapia.</p></details>
       <details><summary>¿Tengo que esperar a que me duela para venir?</summary><p>No. Evaluar tu pisada, revisar tus uñas o tratar alteraciones pequeñas a tiempo evita problemas mayores. Actuar antes del dolor es cuidar tu futuro.</p></details>
@@ -374,7 +394,7 @@
 
 <section class="contacto" id="contacto">
   <div class="wrap grid">
-    <div class="rev">
+    <div>
       <h2>Da el primer paso hacia una mejor salud podológica</h2>
       <p class="lead">Pide tu cita y resolvemos tus dudas. Te atendemos en Benavente con cita previa.</p>
       <div class="datos">
@@ -387,7 +407,7 @@
         <a class="btn btn-wa" href="https://wa.me/34671554813?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20cita" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
       </div>
     </div>
-    <div class="mapa rev">
+    <div class="mapa">
       <iframe title="Mapa del Centro de Podología María González" loading="lazy" src="https://maps.google.com/maps?q=Ca%C3%B1ada%20de%20la%20Vizana%2020%2C%2049600%20Benavente&z=16&output=embed"></iframe>
     </div>
   </div>
@@ -411,9 +431,5 @@
   <a href="https://maps.google.com/?q=Ca%C3%B1ada+de+la+Vizana+20+Benavente" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg>Cómo llegar</a>
 </nav>
 
-<script>
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ok'); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll('.rev').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
-</script>
 </body>
 </html>
